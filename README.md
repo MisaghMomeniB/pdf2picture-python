@@ -1,150 +1,46 @@
-# 🖼️ PDF2Picture (Python)
+# PDF to Picture Converter
 
-A lightweight Python tool to **convert PDF documents into images** (per‑page JPG or PNG). Ideal for document previews, thumbnail generation, or embedding pages as images in web and mobile apps.
+A Python desktop utility that renders PDF pages into individual image files using pdf2image and Tkinter.
 
----
+## Features
+- PDF and destination folder selection through file dialogs.
+- PNG, JPEG, BMP and TIFF output.
+- Rendering at 300 DPI.
+- Page-by-page progress and success/error dialogs.
 
-## 📋 Table of Contents
+## Requirements
 
-1. [Overview](#overview)  
-2. [Features](#features)  
-3. [Prerequisites](#prerequisites)  
-4. [Installation](#installation)  
-5. [Usage](#usage)  
-6. [Code Structure](#code-structure)  
-7. [Implementation Details](#implementation-details)  
-8. [Enhancement Ideas](#enhancement-ideas)  
-9. [Contributing](#contributing)  
-10. [License](#license)
-
----
-
-## 💡 Overview
-
-PDF2Picture converts each page of a PDF into high-quality image files. It uses libraries like **pdf2image** or **PyMuPDF** to render pages and supports batch conversions, DPI control, and format options (JPG/PNG).
-
----
-
-## ✅ Features
-
-- 📄 Convert all pages in a PDF to image(s)
-- ⚙️ Configure DPI (e.g., 150–300) for resolution control  
-- 🗂️ Supports output formats `.jpg` and `.png`  
-- 🔁 Batch process multiple PDFs in a folder  
-- 🧰 Easy CLI and importable library interface
-
----
-
-## 🛠️ Prerequisites
-
-- Python **3.7+**  
-- System dependency: **Poppler** tools (e.g., `pdftoppm`) installed and available in `PATH`  
-- Python libraries:
+Python 3 with Tkinter, pdf2image, Pillow and Poppler utilities available on PATH.
 
 ```bash
-pip install pdf2image
-````
-
-Or for enhanced rendering using PyMuPDF:
-
-```bash
-pip install PyMuPDF
+# Ubuntu / Debian
+sudo apt install python3-tk poppler-utils
+git clone https://github.com/MisaghMomeniB/pdf2picture-python.git
+cd pdf2picture-python
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pdf2image Pillow
+python src/source_code.py
 ```
 
----
+On Windows, install Poppler separately and add its binary directory to PATH.
 
-## ⚙️ Installation
+## Usage
 
-```bash
-git clone https://github.com/MisaghMomeniB/PDF2Picture-Python.git
-cd PDF2Picture-Python
-pip install -r requirements.txt  # includes pdf2image
-```
+1. Select the input PDF.
+2. Select an existing writable output directory.
+3. Choose an image format and click Convert to Images.
 
-Ensure `pdftoppm` is set up on your system.
+A three-page PDF exported as PNG produces page_1.png, page_2.png and page_3.png.
 
----
+## Implementation
 
-## 🚀 Usage
+[src/source_code.py](src/source_code.py) contains the GUI, input validation, Poppler-backed conversion and output handling.
 
-### CLI Example
+## Limitations
 
-Convert a PDF to PNG images at 200 DPI:
+Pages are rendered into memory before saving, so large PDFs may consume substantial RAM. Existing files with the same generated names may be overwritten. Use a fresh output directory. Password-protected or malformed documents may fail.
 
-```bash
-python pdf2picture.py \
-  --input doc.pdf \
-  --output-dir pages/ \
-  --dpi 200 \
-  --format png
-```
+## Contributing
 
-This produces:
-
-* `pages/doc_page_1.png`
-* `pages/doc_page_2.png`
-* …
-
-### Python Module
-
-```python
-from pdf2picture import convert_pdf_to_images
-
-images = convert_pdf_to_images(
-    pdf_path="doc.pdf",
-    output_dir="out/",
-    dpi=150,
-    fmt="jpg"
-)
-print(f"Converted {len(images)} pages")
-```
-
----
-
-## 📁 Code Structure
-
-```
-PDF2Picture-Python/
-├── pdf2picture.py         # CLI interface & wrapper logic
-├── pdf2picture_lib.py     # Core conversion functions
-├── requirements.txt
-└── README.md              # This file
-```
-
-* `convert_pdf_to_images(...)`: handles conversion and returns file paths
-* CLI parses options via `argparse` and calls conversion logic
-
----
-
-## 🔍 Implementation Details
-
-* Uses `pdf2image.convert_from_path(...)` with DPI and format options
-* Creates output directory if missing and saves images with page index
-* Handles errors for invalid PDFs and missing Poppler tools
-
----
-
-## 💡 Enhancement Ideas
-
-* ✅ Add **PDF page range** selection (e.g., pages 1–5)
-* 🗜️ Support **image compression** or resizing
-* ☁️ Integrate with **web frameworks** (Flask/FastAPI) for upload/download
-* 📦 Export images to **PDF or thumbnails** in a ZIP
-* 🧪 Add **unit tests** and error-handling improvements
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-1. Fork the repository
-2. Create a `feature/...` branch
-3. Add clean, documented code
-4. Open a Pull Request
-
----
-
-## 📄 License
-
-Released under the **MIT License** — see `LICENSE` for details.
+Report conversion issues with the input format, operating system and error message. See [LICENSE](LICENSE).
